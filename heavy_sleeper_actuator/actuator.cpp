@@ -16,7 +16,8 @@ static volatile bool gRamping      = false;
 
 /* ── Vibracao ───────────────────────────────────────────────────── */
 static volatile int gVibMode = VIB_OFF;
-static volatile int gVibPct  = VIB_DUTY_DEFAULT;   // intensidade em %
+static volatile int gVibPct  = (VIB_DUTY_DEFAULT < VIB_DUTY_MAX_PCT)
+                                ? VIB_DUTY_DEFAULT : VIB_DUTY_MAX_PCT;  // intensidade em %
 
 /* Duty de 8 bits da intensidade atual. */
 static int vibDutyRaw() { return map(gVibPct, 0, 100, 0, (1 << VIB_RES) - 1); }
@@ -128,7 +129,7 @@ void setVib(int mode) {
 }
 
 /* Intensidade da vibracao (vale ja no proximo ciclo da task). */
-void setVibDuty(int percent) { gVibPct = constrain(percent, 0, 100); }
+void setVibDuty(int percent) { gVibPct = constrain(percent, 0, VIB_DUTY_MAX_PCT); }
 
 int vibDuty() { return gVibPct; }
 

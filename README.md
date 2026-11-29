@@ -319,6 +319,18 @@ nível. O teste é recusado com o alarme tocando ou o atuador offline.
 O Display manda `VIB:DUTY:<n>` antes de cada `VIB:ON`/`VIB:PULSE`. Precisa
 do **Actuator 0.4.1**: o antigo responde `NACK:INVALID` e vibra sempre a 80%.
 
+**Teto de 20% no atuador (Actuator 0.4.2).** O motor usado é um motor CC
+escovado em 12 V (não um vibracall), de tensão nominal desconhecida e com
+as escovas faiscando muito. Acima de ~20% ele reiniciava o atuador e às vezes
+o deixava travado até religar (luz azul D2 apagada). Diodo flyback, 100 nF no
+motor, 10 kΩ no gate, alimentação só pelo USB e capacitor no EN não
+resolveram. Por isso o atuador **limita qualquer `VIB:DUTY` a 20%**
+(`VIB_DUTY_MAX_PCT` no `config.h` do atuador), sem precisar regravar o
+display. Pedidos acima disso aparecem no log como `VIB:DUTY:70 limitado a
+20%`. No portal, use níveis até 20% (por exemplo **10 / 15 / 20%**) para que
+fraca, média e máxima continuem diferentes; acima disso os três viram 20%.
+Ao trocar o motor por um adequado, aumente ou remova esse teto.
+
 O relógio da escalada **só anda enquanto o alarme toca**: o tempo gasto
 resolvendo o desafio não conta. Errar e voltar a tocar retoma do estágio em
 que estava.
@@ -380,7 +392,7 @@ Display → Actuator:
 
 ```
 VIB:ON | VIB:OFF | VIB:PULSE
-VIB:DUTY:0 … VIB:DUTY:100    intensidade (%) dos próximos ON / PULSE
+VIB:DUTY:0 … VIB:DUTY:100    intensidade (%) dos próximos ON / PULSE (atuador limita a 20%)
 STATUS?
 ALARM:START | DISMISS | RESUME | STOP | SNOOZE | ESCALATED | TIMEOUT   (só log)
 LIGHT:0 … LIGHT:100      RESERVADO: só com USE_MOSFET_LIGHT nas duas placas

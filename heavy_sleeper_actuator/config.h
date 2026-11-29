@@ -6,7 +6,7 @@
 
 #include <Arduino.h>
 
-#define FW_VERSION "0.4.1-alpha"
+#define FW_VERSION "0.4.2-alpha"
 
 /* ── Luz por MOSFET — RESERVADA ─────────────────────────────────────
    Desde a v0.4 a luz do despertar e a lampada Wi-Fi WiZ, controlada pelo
@@ -37,6 +37,13 @@
    de cada VIB:ON / VIB:PULSE, com o valor configurado no portal para a
    intensidade fraca / media / maxima. Este e so o valor ate o 1o comando. */
 #define VIB_DUTY_DEFAULT 80
+
+/* Teto da vibracao (%). Qualquer VIB:DUTY acima disso vira este valor.
+   O motor CC escovado em 12 V reinicia/trava o atuador acima de ~20%
+   (faisca demais nas escovas). O teto fica aqui, no atuador, para valer
+   sem regravar o display. No portal, use niveis ate 20% (ex. 10/15/20)
+   para manter a diferenca entre fraca, media e maxima. */
+#define VIB_DUTY_MAX_PCT 20
 
 /* ── Rampa da luz (despertar gradual) ───────────────────────────── */
 #define LIGHT_RAMP_MS      30000   // atinge o alvo em 30 s

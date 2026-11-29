@@ -52,8 +52,10 @@ void parseCommand(String cmd) {
 
   } else if (cmd.startsWith("VIB:DUTY:")) {
     int pct = constrain(cmd.substring(9).toInt(), 0, 100);
-    setVibDuty(pct);
-    Serial2.printf("ACK:VIB:DUTY:%d\n", pct);
+    setVibDuty(pct);                       // limita a VIB_DUTY_MAX_PCT
+    if (vibDuty() < pct)
+      Serial.printf("[COMM] VIB:DUTY:%d limitado a %d%%\n", pct, vibDuty());
+    Serial2.printf("ACK:VIB:DUTY:%d\n", vibDuty());
 
   } else if (cmd == "VIB:PULSE") {
     setVib(VIB_PULSE);
