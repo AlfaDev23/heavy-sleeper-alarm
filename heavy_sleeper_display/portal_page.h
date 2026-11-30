@@ -99,8 +99,8 @@ output{float:right;color:var(--tx)}
 
 <section><h2>Volume do alarme</h2>
 <p class="sub">O som comeca no volume inicial e sobe ate o maximo conforme o alarme escala (2, 5 e 10 min). <b>Testar</b> toca 2 s a melodia daquele momento, sem salvar.</p>
-<div class="vib"><label>Inicial <output id="o_volS"></output></label><div class="row"><input type="range" name="volS" min="5" max="100" step="5" oninput="vo(this);vfix(this)"><button type="button" class="small" onclick="st(1,'volS')">Testar</button></div></div>
-<div class="vib"><label>Maximo <output id="o_volX"></output></label><div class="row"><input type="range" name="volX" min="5" max="100" step="5" oninput="vo(this);vfix(this)"><button type="button" class="small" onclick="st(4,'volX')">Testar</button></div></div>
+<div class="vib"><label>Inicial <output id="o_volS"></output></label><div class="row"><input type="range" name="volS" min="1" max="100" step="1" oninput="vo(this);vfix(this)"><button type="button" class="small" onclick="st(1,'volS')">Testar</button></div></div>
+<div class="vib"><label>Maximo <output id="o_volX"></output></label><div class="row"><input type="range" name="volX" min="1" max="100" step="1" oninput="vo(this);vfix(this)"><button type="button" class="small" onclick="st(4,'volX')">Testar</button></div></div>
 <p class="sub">Acima de ~90% o alto-falante do board pode distorcer.</p>
 </section>
 
