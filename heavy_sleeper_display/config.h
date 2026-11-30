@@ -7,7 +7,7 @@
 
 #include <Arduino.h>
 
-#define FW_VERSION "0.5.2-alpha"
+#define FW_VERSION "0.5.3-alpha"
 
 /* ═══════════════════════════════════════════════════════════════════
    MODO DEMO x PRODUCAO
@@ -132,7 +132,7 @@ bool demoFastTimes();
    Padrao = o som da v0.5 (amplitudes 60 e 230 de 255). */
 #define VOL_START_DEFAULT  25
 #define VOL_MAX_DEFAULT    90
-#define VOL_MIN_PCT        5
+#define VOL_MIN_PCT        1
 #define SOUND_TEST_MS      2000UL  // botao "Testar" do portal: toca 2 s
 
 /* PWM (%) de cada intensidade da vibracao: fraca, media, maxima. Padrao de

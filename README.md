@@ -1,4 +1,4 @@
-# Despertador Heavy Sleepers — v0.5.2-alpha
+# Despertador Heavy Sleepers — v0.5.3-alpha
 
 Despertador para quem tem sono pesado, com dois ESP32 conversando por UART.
 Combina luz gradual (lâmpada Wi-Fi WiZ), vibração, som crescente e desafios
@@ -300,7 +300,7 @@ o fim.
 
 O som começa no **volume inicial** e sobe até o **volume máximo** conforme o
 alarme escala; os níveis 2 e 3 ficam no meio do caminho. Ajuste no portal,
-seção **Volume do alarme** (5 a 100%, padrão **25% / 90%**, o mesmo som das
+seção **Volume do alarme** (1 a 100%, padrão **25% / 90%**, o mesmo som das
 versões anteriores). O botão **Testar** toca 2 s a melodia daquele momento
 (a do início é mais grave, a do fim é um sweep agudo) no volume do
 controle, **sem salvar**; depois, *Salvar configurações*. O máximo não pode
